@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle, #202052, #080817);
+    font-family: 'Arial', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    width: 90%;
+    max-width: 500px;
+}
+
+.emoji {
+    font-size: 65px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: clamp(35px, 10vw, 65px);
+    color: #ffdf70;
+    text-shadow: 0 0 15px #ff9800,
+                 0 0 35px #ff4500;
+    margin: 20px 0;
+}
+
+.year {
+    font-size: clamp(55px, 15vw, 90px);
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 25px #00eaff;
+    animation: glow 2s infinite alternate;
+}
+
+.message {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #eee;
+    margin: 20px 0;
+}
+
+button {
+    padding: 15px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(45deg, #ff416c, #ff9900);
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff416c;
+    margin-top: 15px;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+footer {
+    margin-top: 30px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 15px #00eaff; }
+    to { text-shadow: 0 0 40px #00eaff,
+                       0 0 60px #0077ff; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+
+    <div class="emoji">🎉🥳🎆</div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <p class="message">
+        ✨ May this New Year bring you endless happiness,
+        success, love and beautiful memories! ✨
+        <br><br>
+        May all your dreams come true.
+        Wishing you and your family a wonderful year ahead! ❤️
+    </p>
+
+    <button onclick="celebrate()">
+        🎊 Celebrate!
+    </button>
+
+    <footer>
+        Made with ❤️ & Best Wishes
+    </footer>
+
+</div>
+
+<script>
+const canvas = document.getElementById("confetti");
+const ctx = canvas.getContext("2d");
+
+let pieces = [];
+let width, height;
+
+function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+const colors = [
+    "#ff0000", "#ffff00", "#00ffcc",
+    "#ff00ff", "#00aaff", "#ff9900",
+    "#ffffff"
+];
+
+function createConfetti(amount) {
+    for (let i = 0; i < amount; i++) {
+        pieces.push({
+            x: Math.random() * width,
+            y: -Math.random() * height,
+            size: Math.random() * 7 + 3,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            speed: Math.random() * 3 + 2,
+            angle: Math.random() * 360,
+            rotation: Math.random() * 8 - 4,
+            drift: Math.random() * 2 - 1
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    pieces.forEach((p, index) => {
+        p.y += p.speed;
+        p.x += p.drift;
+        p.angle += p.rotation;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2,
+                     p.size, p.size);
+        ctx.restore();
+
+        if (p.y > height + 20) {
+            pieces.splice(index, 1);
+        }
+    });
+
+    requestAnimationFrame(animate);
+}
+
+function celebrate() {
+    createConfetti(250);
+}
+
+createConfetti(180);
+animate();
+
+// Continuous gentle confetti
+setInterval(() => {
+    createConfetti(12);
+}, 500);
+</script>
+
+</body>
+</html>
